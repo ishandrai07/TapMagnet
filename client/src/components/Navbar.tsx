@@ -26,9 +26,9 @@ export default function Navbar() {
                     <Link to='/' className="hover:text-pink-500 transition">Home</Link>
                     <Link to='/generate' className="hover:text-pink-500 transition">Generate</Link>
                     {
-                        isLoggedIn ? <Link to='/my-generation' className="hover:text-pink-500 transition">About</Link>
+                        isLoggedIn ? <Link to='/my-generation' className="hover:text-pink-500 transition">My Generations</Link>
 
-                        : <Link to='#' className="hover:text-pink-500 transition">My Generations</Link>
+                        : <Link to='#' className="hover:text-pink-500 transition">About</Link>
                     }
                     
                     <Link to='#' className="hover:text-pink-500 transition">Contact us</Link>
