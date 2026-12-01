@@ -24,21 +24,40 @@ await connectDB()
 
 const app = express();
 
-//Middleware
+// Required on Render so secure cookies work behind their reverse proxy
+app.set("trust proxy", 1);
+
+const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:3000',
+    ...(process.env.CLIENT_URL ? [process.env.CLIENT_URL] : [])
+];
+
 app.use(cors({
-    origin:['http://localhost:5173' , 'http://localhost:3000'],
-    credentials:true
-}))
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true
+}));
+
 app.use(session({
     secret: process.env.SESSION_SECRET as string,
-    resave:false,
-    saveUninitialized:false,
-    cookie:{maxAge: 1000 * 60 * 60 * 24 * 7},
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        maxAge: 1000 * 60 * 60 * 24 * 7,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+    },
     store: MongoStore.create({
-        mongoUrl:process.env.MONGODB_URI as string,
-        collectionName:"sessions"
+        mongoUrl: process.env.MONGODB_URI as string,
+        collectionName: "sessions"
     })
-}))
+}));
 app.use(express.json());
 
 const port = process.env.PORT || 3000;
