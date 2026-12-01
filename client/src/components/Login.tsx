@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import {useState} from "react";
-import SoftBackDrop from './SoftBackDrop';
+import SoftBackDrop from './SoftBackdrop';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
